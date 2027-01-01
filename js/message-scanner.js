@@ -1027,6 +1027,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (analysisText) {
             analysisText.textContent = result.analysisSummary;
         }
+        if (analysisText) analysisText.textContent = "Generating AI explanation...";
 fetch("/.netlify/functions/explain", {
   method: "POST",
   headers: {"Content-Type":"application/json"},
