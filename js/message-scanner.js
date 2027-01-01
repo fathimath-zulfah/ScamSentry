@@ -1027,7 +1027,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (analysisText) {
             analysisText.textContent = result.analysisSummary;
         }
-
+fetch("/.netlify/functions/explain", {
+  method: "POST",
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({score:result.score, classification:result.classification, findings:result.findings})
+}).then(r=>r.json()).then(data=>{
+  if(data.explanation && analysisText) analysisText.textContent = data.explanation;
+}).catch(()=>{});
         if (breakdownButton && detailsPanel) {
 
             breakdownButton.setAttribute(
