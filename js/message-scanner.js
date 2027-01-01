@@ -649,7 +649,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="result-stat">
                 <span class="result-stat-label">Analysis method</span>
-                <strong class="result-stat-value">Rule-based</strong>
+                <strong class="result-stat-value">Rule-based with AI explanation</strong>
             </div>
         `;
 
