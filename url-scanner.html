@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1512">
+    <meta name="description" content="ScamSentry URL Scanner helps identify suspicious links, misleading domains and potential phishing indicators.">
+    <title>URL Scanner | ScamSentry</title>
+
+    <link rel="icon" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/url-scanner.css">
+</head>
+
+<body class="scanner-body url-scanner-body">
+
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-one"></div>
+        <div class="ambient-orb orb-two"></div>
+        <div class="ambient-orb orb-three"></div>
+    </div>
+
+    <header class="scanner-nav">
+        <a href="index.html" class="brand">
+            <img src="assets/images/logo.png" alt="ScamSentry logo">
+            <span>Scam<span class="brand-accent">Sentry</span></span>
+        </a>
+
+        <nav class="scanner-nav-links">
+            <a href="index.html">Home</a>
+            <a href="message-scanner.html">Message Scanner</a>
+            <a href="url-scanner.html" class="active">URL Scanner</a>
+        </nav>
+
+        <a href="index.html" class="back-home">
+            <span>←</span> Back to Home
+        </a>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main class="url-scanner-page">
+
+        <section class="url-hero">
+            <div class="url-hero-content reveal">
+                <div class="scanner-eyebrow">
+                    <span class="status-dot"></span>
+                    LINK SECURITY ANALYSIS
+                </div>
+
+                <h1>Don't trust every <span>link.</span></h1>
+
+                <p>
+                    Suspicious links can lead to phishing pages, fake websites
+                    and digital scams. Examine a URL before deciding whether
+                    to interact with it.
+                </p>
+
+                <div class="url-hero-points">
+                    <span>✓ Domain analysis</span>
+                    <span>✓ Phishing indicators</span>
+                    <span>✓ Risk assessment</span>
+                </div>
+            </div>
+
+            <div class="url-hero-visual reveal">
+                <div class="url-shield">
+                    <div class="url-shield-inner">
+                        <svg viewBox="0 0 64 64" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 5L53 13V29C53 43 44 54 32 59C20 54 11 43 11 29V13L32 5Z"
+                                  stroke="currentColor" stroke-width="2.5"/>
+                            <path d="M23 32L29 38L42 24"
+                                  stroke="currentColor" stroke-width="3"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="shield-orbit orbit-a"></div>
+                    <div class="shield-orbit orbit-b"></div>
+                </div>
+
+                <div class="floating-url-tag tag-top">
+                    <span class="tag-indicator"></span>
+                    Domain check
+                </div>
+
+                <div class="floating-url-tag tag-bottom">
+                    <span class="tag-indicator"></span>
+                    Link inspection
+                </div>
+            </div>
+        </section>
+
+        <section class="url-workspace-section" id="urlScanner">
+
+            <div class="url-section-heading reveal">
+                <span class="section-kicker">THE URL INSPECTOR</span>
+                <h2>Examine a suspicious link</h2>
+                <p>Paste the complete URL below to begin the security assessment.</p>
+            </div>
+
+            <div class="url-workspace glass-panel reveal">
+
+                <div class="url-input-heading">
+                    <div>
+                        <span class="input-icon">↗</span>
+                        <h3>Enter website URL</h3>
+                    </div>
+                    <span class="privacy-label">
+                        <span class="privacy-dot"></span>
+                        Local analysis
+                    </span>
+                </div>
+
+                <form id="urlScanForm" novalidate>
+                    <label for="urlInput" class="visually-hidden">
+                        Website URL to analyse
+                    </label>
+
+                    <div class="url-input-wrapper">
+                        <span class="url-input-icon">🔗</span>
+                        <input
+                            type="text"
+                            id="urlInput"
+                            placeholder="https://example.com"
+                            autocomplete="url"
+                            spellcheck="false"
+                            maxlength="2048"
+                            required
+                        >
+                        <button type="button" id="clearUrlButton"
+                                class="clear-url-button" aria-label="Clear URL">
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="url-input-meta">
+                        <span>Enter a complete website address</span>
+                        <span id="urlCharacterCount">0 / 2048</span>
+                    </div>
+
+                    <p class="url-error" id="urlError" role="alert"></p>
+
+                    <button type="submit" class="url-scan-button" id="urlScanButton">
+                        <span class="scan-button-icon">⌕</span>
+                        <span class="scan-button-text">Analyse URL</span>
+                        <span class="scan-button-arrow">→</span>
+                    </button>
+                </form>
+
+                <div class="url-samples">
+                    <span>TRY A SAMPLE:</span>
+                    <button type="button" class="url-sample"
+                            data-url="https://www.wikipedia.org/">
+                        Normal website
+                    </button>
+                    <button type="button" class="url-sample"
+                            data-url="http://192.0.2.10/login/verify">
+                        IP-based link
+                    </button>
+                    <button type="button" class="url-sample"
+                            data-url="https://secure-login.example.com/verify-account">
+                        Suspicious-looking link
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="url-loading" id="urlLoading" aria-live="polite">
+                <div class="url-loading-animation">
+                    <div class="loading-ring"></div>
+                    <div class="loading-ring inner-ring"></div>
+                    <span>⌕</span>
+                </div>
+                <h3>Examining URL characteristics</h3>
+                <p>Checking domain structure and potential warning signs...</p>
+                <div class="loading-progress">
+                    <span></span>
+                </div>
+            </div>
+
+            <section class="url-results" id="urlResults" aria-live="polite"
+                     aria-label="URL analysis results" hidden>
+
+                <div class="url-results-header">
+                    <div>
+                        <span class="section-kicker">ANALYSIS COMPLETE</span>
+                        <h2>Security assessment</h2>
+                    </div>
+                    <span class="analysis-status">
+                        <span class="status-dot"></span>
+                        Analysed locally
+                    </span>
+                </div>
+
+                <div class="url-result-card glass-panel" id="urlResultCard">
+
+                    <div class="url-result-overview">
+                        <div class="url-risk-ring" id="urlRiskRing">
+                            <div class="url-risk-ring-content">
+                                <strong id="urlRiskScore">0</strong>
+                                <span>RISK SCORE</span>
+                            </div>
+                        </div>
+
+                        <div class="url-risk-information">
+                            <span class="result-label">ASSESSMENT</span>
+                            <h3 id="urlRiskLevel">Analysing...</h3>
+                            <p id="urlRiskSummary"></p>
+                            <div class="indicator-count">
+                                <span id="urlIndicatorCount">0</span>
+                                security indicators detected
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysed-url-box">
+                        <span>ANALYSED ADDRESS</span>
+                        <p id="analysedUrl"></p>
+                    </div>
+
+                    <div class="url-domain-details">
+                        <div class="url-detail-item">
+                            <span>DOMAIN</span>
+                            <strong id="urlDomain">—</strong>
+                        </div>
+                        <div class="url-detail-item">
+                            <span>PROTOCOL</span>
+                            <strong id="urlProtocol">—</strong>
+                        </div>
+                        <div class="url-detail-item">
+                            <span>SUBDOMAINS</span>
+                            <strong id="urlSubdomains">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="url-findings-section">
+                        <div class="findings-heading">
+                            <div>
+                                <span class="section-kicker">WHAT WE FOUND</span>
+                                <h3>Security indicators</h3>
+                            </div>
+                            <span class="findings-total" id="urlFindingsTotal">0</span>
+                        </div>
+
+                        <div class="url-findings-list" id="urlFindingsList"></div>
+                    </div>
+
+                    <div class="url-recommendations">
+                        <div class="recommendation-heading">
+                            <span class="recommendation-icon">✦</span>
+                            <div>
+                                <span class="section-kicker">STAY PROTECTED</span>
+                                <h3>Recommended actions</h3>
+                            </div>
+                        </div>
+                        <ul id="urlRecommendations"></ul>
+                    </div>
+
+                    <div class="url-result-disclaimer">
+                        <span>ⓘ</span>
+                        <p>
+                            This assessment uses locally executed URL-pattern
+                            checks. It does not visit the website, verify its
+                            reputation or guarantee that a link is safe.
+                            Suspicious indicators are signals for caution,
+                            not proof of malicious activity.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="url-result-actions">
+                    <button type="button" id="scanAnotherUrl" class="scan-another-button">
+                        ↻ Scan another URL
+                    </button>
+                </div>
+
+            </section>
+        </section>
+
+        <section class="url-awareness-section reveal">
+            <div class="url-awareness-heading">
+                <span class="section-kicker">BEFORE YOU CLICK</span>
+                <h2>Know what to look for.</h2>
+                <p>Small details in a website address can reveal important warning signs.</p>
+            </div>
+
+            <div class="url-awareness-grid">
+                <article class="url-awareness-card">
+                    <span class="awareness-number">01</span>
+                    <div class="awareness-icon">🔒</div>
+                    <h3>Check the domain</h3>
+                    <p>Look carefully for misspellings, unusual subdomains and fake brand names.</p>
+                </article>
+
+                <article class="url-awareness-card">
+                    <span class="awareness-number">02</span>
+                    <div class="awareness-icon">↗</div>
+                    <h3>Be careful with short links</h3>
+                    <p>Shortened links hide their final destination. Avoid opening unknown ones.</p>
+                </article>
+
+                <article class="url-awareness-card">
+                    <span class="awareness-number">03</span>
+                    <div class="awareness-icon">⚠</div>
+                    <h3>Watch for urgency</h3>
+                    <p>Links promising rewards or demanding immediate account action deserve caution.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="scanner-footer">
+        <div class="footer-brand">
+            <img src="assets/images/logo.png" alt="" class="footer-logo">
+            <span>Scam<span class="brand-accent">Sentry</span></span>
+        </div>
+        <p>Think before you click. Stay one step ahead of scams.</p>
+        <span class="footer-copyright">© 2026 ScamSentry. Digital awareness starts here.</span>
+    </footer>
+
+    <script src="js/ui.js"></script>
+    <script src="js/url-scanner.js"></script>
+</body>
+</html>

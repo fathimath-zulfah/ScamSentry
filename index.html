@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1512">
+    <meta name="description" content="ScamSentry helps you identify suspicious digital messages and links, understand scam warning signs, and make safer online decisions.">
+
+    <title>ScamSentry — Don't Trust. Verify. Stay Protected.</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-one"></div>
+        <div class="ambient-orb orb-two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+
+        <a href="index.html" class="brand" aria-label="ScamSentry home">
+            <span class="brand-icon">
+                <img
+                    src="assets/images/logo.png"
+                    alt=""
+                    class="brand-logo"
+                    width="34"
+                    height="34"
+                    fetchpriority="high"
+                >
+            </span>
+
+            <span class="brand-name">Scam<span>Sentry</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#quick-tools" class="nav-link">Quick tools</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How it works</a>
+            <a href="awareness.html" class="nav-link">Awareness</a>
+            <a href="emergency.html" class="nav-link">Emergency Help</a>
+        </nav>
+
+        <a href="#features" class="nav-cta">
+            Explore platform
+            <span>↗</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navLinks"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero section-container" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow reveal">
+                    <span class="status-dot"></span>
+                    YOUR DIGITAL SAFETY COMPANION
+                </div>
+
+                <h1 class="hero-title reveal">
+                    The next scam<br>
+                    shouldn't catch<br>
+                    <span class="gradient-text">you off guard.</span>
+                </h1>
+
+                <p class="hero-description reveal">
+                    Suspicious messages. Misleading links. Digital deception.
+                    Understand the warning signs before you make your next move.
+                </p>
+
+                <div class="hero-actions reveal">
+
+                    <a href="message-scanner.html" class="button-primary">
+                        Explore ScamSentry
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                    <a href="#how-it-works" class="button-secondary">
+                        Discover how it works
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-footnote reveal">
+                    <span class="footnote-icon">✦</span>
+                    Understand risks. Recognise red flags. Stay informed.
+                </div>
+
+            </div>
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual reveal">
+
+                <div class="visual-glow"></div>
+
+                <div class="floating-tag tag-top">
+                    <span class="tag-indicator"></span>
+                    DIGITAL PROTECTION
+                </div>
+
+                <div class="security-card glass-panel">
+
+                    <div class="security-card-header">
+
+                        <div>
+                            <span class="card-overline">SCAMSENTRY INTELLIGENCE</span>
+                            <h2>Stay one step ahead.</h2>
+                        </div>
+
+                        <span
+                            class="hero-status-dot"
+                            aria-label="System indicator"
+                        ></span>
+
+                    </div>
+
+                    <div class="visual-scan-area">
+
+                        <div class="scan-center">
+
+                            <img
+                                src="assets/images/logo.png"
+                                alt="ScamSentry shield and magnifying glass emblem"
+                                class="hero-emblem"
+                                width="68"
+                                height="68"
+                                loading="eager"
+                            >
+
+                        </div>
+
+                        <div class="hero-signal signal-otp">
+                            <span class="signal-dot"></span>
+                            OTP
+                        </div>
+
+                        <div class="hero-signal signal-kyc">
+                            <span class="signal-dot"></span>
+                            KYC
+                        </div>
+
+                        <div class="hero-signal signal-upi">
+                            <span class="signal-dot"></span>
+                            UPI
+                        </div>
+
+                    </div>
+
+                    <div class="visual-card-footer">
+
+                        <div>
+                            <span class="footer-label">SMART ANALYSIS</span>
+                            <span class="footer-value">Clarity over uncertainty.</span>
+                        </div>
+
+                        <span class="live-indicator">SYSTEM CONCEPT</span>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-tag tag-bottom">
+                    <span class="tag-sparkle">✦</span>
+                    KNOW BEFORE YOU CLICK
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUICK TOOLS -->
+        <section class="quick-tools-section section-container" id="quick-tools">
+
+            <div class="quick-tools-heading reveal">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        YOUR SAFETY TOOLKIT
+                    </div>
+
+                    <h2>
+                        What would you like<br>
+                        to <span class="gradient-text">check today?</span>
+                    </h2>
+
+                    <p>
+                        Choose a tool or explore practical digital safety guidance.
+                    </p>
+                </div>
+
+                <span class="quick-tools-label">QUICK ACCESS</span>
+
+            </div>
+
+            <div class="quick-tools-grid">
+
+                <!-- 1. MESSAGE SCANNER -->
+                <a
+                    href="message-scanner.html"
+                    class="quick-tool-card quick-tool-primary glass-panel reveal"
+                >
+
+                    <div class="quick-tool-top">
+
+                        <span class="quick-tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 5h16v12H8l-4 3V5Z"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linejoin="round"/>
+                                <path d="M8 9h8M8 13h5"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <span class="quick-tool-status available">
+                            <span></span> AVAILABLE
+                        </span>
+
+                    </div>
+
+                    <div>
+                        <h3>Scan a message</h3>
+                        <p>
+                            Examine suspicious SMS, WhatsApp messages and emails
+                            for scam warning signs.
+                        </p>
+                    </div>
+
+                    <div class="quick-tool-bottom">
+                        <span>Open message scanner</span>
+                        <span class="quick-tool-arrow">↗</span>
+                    </div>
+
+                </a>
+
+                <!-- 2. URL SCANNER -->
+                <a
+                    href="url-scanner.html"
+                    class="quick-tool-card glass-panel reveal"
+                >
+
+                    <div class="quick-tool-top">
+
+                        <span class="quick-tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                                <path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <span class="quick-tool-status available">
+                            <span></span> AVAILABLE
+                        </span>
+
+                    </div>
+
+                    <div>
+                        <h3>Inspect a URL</h3>
+                        <p>
+                            Examine suspicious web addresses and identify
+                            potentially misleading URL patterns.
+                        </p>
+                    </div>
+
+                    <div class="quick-tool-bottom">
+                        <span>Open URL scanner</span>
+                        <span class="quick-tool-arrow">↗</span>
+                    </div>
+
+                </a>
+
+                <!-- 3. AWARENESS -->
+                <a
+                    href="awareness.html"
+                    class="quick-tool-card glass-panel reveal"
+                >
+
+                    <div class="quick-tool-top">
+
+                        <span class="quick-tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3a9 9 0 1 0 9 9"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                                <path d="M12 7v5l3 2"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 3h5v5"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+
+                        <span class="quick-tool-status available">
+                            <span></span> EXPLORE
+                        </span>
+
+                    </div>
+
+                    <div>
+                        <h3>Learn about scams</h3>
+                        <p>
+                            Discover common scam techniques, digital threats
+                            and practical prevention tips.
+                        </p>
+                    </div>
+
+                    <div class="quick-tool-bottom">
+                        <span>Explore awareness</span>
+                        <span class="quick-tool-arrow">↗</span>
+                    </div>
+
+                </a>
+
+                <!-- 4. EMERGENCY HELP -->
+                <a
+                    href="emergency.html"
+                    class="quick-tool-card glass-panel reveal"
+                >
+
+                    <div class="quick-tool-top">
+
+                        <span class="quick-tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3 21 19H3L12 3Z"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linejoin="round"/>
+                                <path d="M12 9v4"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"/>
+                                <circle cx="12" cy="16" r="0.8"
+                                    fill="currentColor"/>
+                            </svg>
+                        </span>
+
+                        <span class="quick-tool-status available">
+                            <span></span> AVAILABLE
+                        </span>
+
+                    </div>
+
+                    <div>
+                        <h3>Get emergency help</h3>
+                        <p>
+                            Find official reporting resources and practical
+                            steps to take if you suspect fraud.
+                        </p>
+                    </div>
+
+                    <div class="quick-tool-bottom">
+                        <span>Open emergency help</span>
+                        <span class="quick-tool-arrow">↗</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURE INTRODUCTION -->
+        <section class="intro-strip">
+
+            
+<div class="intro-strip-inner">
+
+    <div class="marquee-group">
+        <span>BE AWARE</span>
+        <span class="strip-star">✳</span>
+        <span>QUESTION THE UNEXPECTED</span>
+        <span class="strip-star">✳</span>
+        <span>VERIFY BEFORE YOU TRUST</span>
+        <span class="strip-star">✳</span>
+    </div>
+
+    <div class="marquee-group" aria-hidden="true">
+        <span>BE AWARE</span>
+        <span class="strip-star">✳</span>
+        <span>QUESTION THE UNEXPECTED</span>
+        <span class="strip-star">✳</span>
+        <span>VERIFY BEFORE YOU TRUST</span>
+        <span class="strip-star">✳</span>
+    </div>
+
+</div>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features-section section-container" id="features">
+
+            <div class="section-heading reveal">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    BUILT FOR A SAFER DIGITAL WORLD
+                </div>
+
+                <h2>
+                    More than detection.<br>
+                    <span class="gradient-text">Understanding protection.</span>
+                </h2>
+
+                <p>
+                    ScamSentry aims to turn suspicious digital interactions
+                    into understandable insights and practical safety decisions.
+                </p>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <!-- FEATURE 1 -->
+                <article class="feature-card glass-panel reveal">
+
+                    <div class="feature-icon">
+                        <span>01</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 5h16v12H8l-4 3V5Z"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linejoin="round"/>
+                            <path d="M8 9h8M8 13h5"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Message intelligence</h3>
+
+                    <p>
+                        Examine suspicious SMS, WhatsApp and email messages
+                        for manipulation tactics and common scam indicators.
+                    </p>
+
+                    <span class="feature-arrow">↗</span>
+
+                </article>
+
+                <!-- FEATURE 2 -->
+                <article class="feature-card glass-panel reveal">
+
+                    <div class="feature-icon">
+                        <span>02</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round"/>
+                            <path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>URL inspection</h3>
+
+                    <p>
+                        Examine suspicious web addresses for misleading
+                        domains and potentially concerning URL patterns.
+                    </p>
+
+                    <span class="feature-arrow">↗</span>
+
+                </article>
+
+                <!-- FEATURE 3 -->
+                <article class="feature-card glass-panel reveal">
+
+                    <div class="feature-icon">
+                        <span>03</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 3v18M3 12h18"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round"/>
+                            <circle cx="12" cy="12" r="8"
+                                stroke="currentColor" stroke-width="1.5"/>
+                            <path d="m9 12 2 2 4-4"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Explainable insights</h3>
+
+                    <p>
+                        Understand detected warning signs, why they matter,
+                        and what you can do to protect yourself.
+                    </p>
+
+                    <span class="feature-arrow">↗</span>
+
+                </article>
+
+                <!-- FEATURE 4 -->
+                <article class="feature-card glass-panel reveal">
+
+                    <div class="feature-icon">
+                        <span>04</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 3a8 8 0 0 0-8 8v4a2 2 0 0 0 2 2h2v-6H5m14 0h-3v6h2a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8Z"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 20h6"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Emergency guidance</h3>
+
+                    <p>
+                        Find practical next steps and official reporting
+                        resources when you suspect you've been scammed.
+                    </p>
+
+                    <span class="feature-arrow">↗</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="process-section section-container" id="how-it-works">
+
+            <div class="section-heading reveal">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    SIMPLE. CLEAR. EXPLAINABLE.
+                </div>
+
+                <h2>
+                    From uncertainty<br>
+                    to <span class="gradient-text">understanding.</span>
+                </h2>
+
+                <p>
+                    A clear process designed to help users recognise
+                    suspicious digital interactions.
+                </p>
+
+            </div>
+
+            <div class="process-grid">
+
+                <div class="process-step reveal">
+                    <span class="process-number">01</span>
+                    <h3>Submit</h3>
+                    <p>Provide a suspicious message or web address for inspection.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <span class="process-number">02</span>
+                    <h3>Analyse</h3>
+                    <p>Examine patterns and indicators that may signal potential risks.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <span class="process-number">03</span>
+                    <h3>Understand</h3>
+                    <p>Explore the findings and learn why particular indicators matter.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <span class="process-number">04</span>
+                    <h3>Act safely</h3>
+                    <p>Use practical recommendations to make informed decisions.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- AWARENESS -->
+        <section class="awareness-section section-container" id="awareness">
+
+            <div class="awareness-panel glass-panel reveal">
+
+                <div class="awareness-content">
+
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        KNOWLEDGE IS YOUR FIRST DEFENCE
+                    </div>
+
+                    <h2>
+                        A safer internet<br>
+                        starts with <span class="gradient-text">awareness.</span>
+                    </h2>
+
+                    <p>
+                        Learn about phishing, impersonation, OTP fraud,
+                        fake KYC messages and other digital deception tactics.
+                    </p>
+
+                    <a href="awareness.html" class="button-primary">
+                        Explore digital safety
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                </div>
+
+                <div class="awareness-decoration" aria-hidden="true">
+
+                    <div class="awareness-phone-glow"></div>
+
+                    <div class="awareness-phone-wrap">
+
+                        <img
+                            src="assets/images/awareness-phone.png"
+                            alt=""
+                            class="awareness-phone-image"
+                            width="600"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                        <span class="awareness-scan-line"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer section-container" id="footer">
+
+        <a href="index.html" class="brand footer-brand" aria-label="ScamSentry home">
+            <span class="brand-name">Scam<span>Sentry</span></span>
+        </a>
+
+        <p>Don't Trust. Verify. Stay Protected.</p>
+
+        <span class="footer-copyright">
+            An independent digital safety project.
+        </span>
+
+    </footer>
+
+</body>
+</html>

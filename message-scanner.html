@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1512">
+    <meta name="description" content="ScamSentry helps you examine suspicious digital messages, understand scam warning signs and take safer actions.">
+
+    <title>Message Scanner | ScamSentry</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/scanner.css">
+
+    <script src="js/message-scanner.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="scanner-body">
+
+    <!-- Ambient background -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-one"></div>
+        <div class="ambient-orb orb-two"></div>
+        <div class="ambient-orb orb-three"></div>
+    </div>
+
+    <!-- Reusable ScamSentry shield symbol -->
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="position:absolute;width:0;height:0;overflow:hidden"
+         aria-hidden="true">
+        <symbol id="scamsentry-shield" viewBox="0 0 24 24">
+            <path
+                d="M12 2.5L20 5.5V11.2C20 16.2 16.6 20 12 22C7.4 20 4 16.2 4 11.2V5.5L12 2.5Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"/>
+            <path
+                d="M8.5 12L10.8 14.3L15.8 9.3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="nav-logo" aria-label="ScamSentry home">
+                <span class="logo-icon" aria-hidden="true">
+                    <svg class="shield-symbol" viewBox="0 0 24 24">
+                        <use href="#scamsentry-shield"/>
+                    </svg>
+                </span>
+                <span>Scam<span>Sentry</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="message-scanner.html" class="active" aria-current="page">
+                    Message Scanner
+                </a>
+                <a href="awareness.html">Awareness</a>
+            </nav>
+
+            <a href="index.html" class="nav-cta">
+                <span aria-hidden="true">←</span>
+                Back to Home
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Main page -->
+    <main class="scanner-page">
+
+        <!-- Intro -->
+        <section class="scanner-intro">
+
+            <div class="scanner-eyebrow">
+                <span class="eyebrow-dot"></span>
+                SCAMSENTRY INTELLIGENCE
+            </div>
+
+            <h1>
+                Don't guess.
+                <span>Investigate.</span>
+            </h1>
+
+            <p>
+                Examine suspicious digital messages and understand
+                the warning signs before acting.
+            </p>
+
+            <div class="intro-trust-line">
+                <svg class="shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="#scamsentry-shield"/>
+                </svg>
+                Understand the message. Recognise the risks. Stay protected.
+            </div>
+
+        </section>
+
+        <!-- Scanner workspace -->
+        <section class="scanner-workspace glass-panel" aria-labelledby="scannerHeading">
+
+            <div class="workspace-heading">
+
+                <div class="workspace-icon" aria-hidden="true">
+                    ⌕
+                </div>
+
+                <div>
+                    <span class="section-eyebrow">MESSAGE ANALYSIS</span>
+                    <h2 id="scannerHeading">Inspect a suspicious message</h2>
+                    <p>
+                        Paste the message below to examine its wording
+                        and identify possible warning signs.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Input -->
+            <div class="input-section">
+
+                <div class="input-label-row">
+                    <label for="messageInput">
+                        <svg class="shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                            <use href="#scamsentry-shield"/>
+                        </svg>
+                        PRIVATE INPUT
+                    </label>
+
+                    <span class="input-hint">
+                        Text analysis only
+                    </span>
+                </div>
+
+                <div class="textarea-wrapper">
+
+                    <textarea
+                        id="messageInput"
+                        name="message"
+                        maxlength="5000"
+                        rows="8"
+                        placeholder="Paste the suspicious SMS, WhatsApp message, email text or other digital communication here..."
+                        spellcheck="false"
+                        autocomplete="off"
+                        aria-describedby="inputPrivacy characterCount scannerError"
+                    ></textarea>
+
+                    <div class="textarea-bottom">
+
+                        <span id="inputPrivacy" class="privacy-note">
+                            <svg class="shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                                <use href="#scamsentry-shield"/>
+                            </svg>
+                            Text analysis only · Links will not be opened
+                        </span>
+
+                        <span id="characterCount" class="character-count">
+                            0 / 5000
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Input actions -->
+                <div class="input-actions">
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="clear-button"
+                    >
+                        <span aria-hidden="true">×</span>
+                        Clear text
+                    </button>
+
+                </div>
+
+                <!-- Sample messages -->
+                <div class="sample-section">
+
+                    <div class="sample-heading">
+                        <svg class="shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                            <use href="#scamsentry-shield"/>
+                        </svg>
+                        <span>TRY A SAMPLE MESSAGE</span>
+                    </div>
+
+                    <div class="sample-buttons">
+
+                        <button type="button" class="sample-button" data-sample="otp">
+                            <span aria-hidden="true">⌑</span>
+                            OTP request
+                        </button>
+
+                        <button type="button" class="sample-button" data-sample="kyc">
+                            <span aria-hidden="true">◈</span>
+                            Fake KYC alert
+                        </button>
+
+                        <button type="button" class="sample-button" data-sample="lottery">
+                            <span aria-hidden="true">✧</span>
+                            Prize notification
+                        </button>
+
+                        <button type="button" class="sample-button" data-sample="normal">
+                            <span aria-hidden="true">✓</span>
+                            Normal message
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Scan button -->
+                <button type="button" id="scanButton" class="scan-button">
+                    <span class="scan-button-icon" aria-hidden="true">⌕</span>
+                    <span>Analyse message</span>
+                    <span class="scan-button-arrow" aria-hidden="true">↗</span>
+                </button>
+
+                <!-- Error display -->
+                <p
+                    id="scannerError"
+                    class="scanner-error"
+                    role="alert"
+                    aria-live="polite"
+                ></p>
+
+                <!-- Privacy notice -->
+                <div class="scanner-privacy">
+                    <span aria-hidden="true">ⓘ</span>
+                    Never paste real OTPs, passwords, PINs or banking credentials.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Results -->
+        <section
+            id="resultsSection"
+            class="results-section"
+            aria-labelledby="resultsHeading"
+            aria-live="polite"
+            hidden
+        >
+
+            <div class="results-heading">
+
+                <div class="results-heading-icon" aria-hidden="true">
+                    <svg class="shield-symbol" viewBox="0 0 24 24">
+                        <use href="#scamsentry-shield"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="section-eyebrow">SCAMSENTRY INTELLIGENCE</span>
+                    <h2 id="resultsHeading">ScamSentry Analysis Report</h2>
+                    <p>
+                        Here's what we found. Your message has been
+                        examined for common scam indicators.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Main report card -->
+            <div class="results-card glass-panel">
+
+                <div class="result-overview">
+
+                    <div class="risk-visual">
+
+                        <div
+                            id="riskRing"
+                            class="risk-ring"
+                            role="img"
+                            aria-label="Risk score indicator"
+                        >
+                            <div class="risk-ring-inner">
+                                <span id="riskScore" class="risk-score">0</span>
+                                <span class="risk-score-label">RISK SCORE</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-information">
+
+                        <span class="assessment-label">ASSESSMENT</span>
+
+                        <h3 id="riskLevel">Awaiting analysis</h3>
+
+                        <p id="riskSummary">
+                            Your message analysis will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="result-divider"></div>
+
+                <!-- Recommended actions -->
+                <section
+                    id="nextActionPanel"
+                    class="next-action-panel"
+                    aria-labelledby="nextActionHeading"
+                >
+
+                    <div class="action-panel-header">
+
+                        <div class="action-icon" aria-hidden="true">
+                            <svg class="shield-symbol" viewBox="0 0 24 24">
+                                <use href="#scamsentry-shield"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="section-eyebrow">
+                                YOUR SAFETY COMES FIRST
+                            </span>
+
+                            <h3 id="nextActionHeading">
+                                What Should You Do Next?
+                            </h3>
+
+                            <p>
+                                Simple steps to help you stay protected.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-heading">
+                        RECOMMENDED ACTIONS
+                    </div>
+
+                    <ul id="recommendationList" class="action-steps"></ul>
+
+                    <div class="action-footer">
+                        <span class="action-footer-icon" aria-hidden="true">ⓘ</span>
+                        <p>Don't panic. Take these steps carefully.</p>
+                    </div>
+
+                </section>
+
+                <!-- Detailed findings -->
+                <section class="evidence-section" aria-labelledby="findingsHeading">
+
+                    <div class="findings-heading">
+
+                        <div>
+                            <span class="section-eyebrow">DETECTION DETAILS</span>
+
+                            <h3 id="findingsHeading">Here's what we found.</h3>
+
+                            <p>
+                                Review the indicators identified
+                                during the analysis.
+                            </p>
+                        </div>
+
+                        <div class="finding-count-wrapper">
+                            <span id="findingCount" class="finding-count">0</span>
+                            <span class="finding-count-label">INDICATORS</span>
+                        </div>
+
+                    </div>
+
+                    <div id="findingsList" class="findings-list"></div>
+
+                </section>
+
+                <!-- Disclaimer -->
+                <div class="result-disclaimer">
+                    <span aria-hidden="true">ⓘ</span>
+
+                    <p>
+                        ScamSentry uses rule-based text analysis.
+                        A risk score is an indicator, not a probability
+                        or proof of fraud. No matching warning signs
+                        does not guarantee that a message is genuine.
+                        Always verify unexpected requests independently.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Trust indicators -->
+        <section class="scanner-trust" aria-label="Scanner information">
+
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">◈</span>
+                <span>Text-based analysis</span>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">⌑</span>
+                <span>Links are not opened</span>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">✓</span>
+                <span>Explainable indicators</span>
+            </div>
+
+        </section>
+
+        <!-- Closing note -->
+        <section class="scanner-closing">
+
+            <svg class="closing-symbol shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#scamsentry-shield"/>
+            </svg>
+
+            <p>Pause before you trust. Verify before you act.</p>
+
+            <span class="closing-tagline">
+                DON'T TRUST. VERIFY. STAY PROTECTED.
+            </span>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer scanner-footer">
+
+        <div class="footer-content">
+
+            <a href="index.html" class="footer-logo">
+                <svg class="shield-symbol" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="#scamsentry-shield"/>
+                </svg>
+                ScamSentry
+            </a>
+
+            <p>
+                A safer digital world begins with informed decisions.
+            </p>
+
+            <span class="footer-copyright">
+                © 2026 ScamSentry. Hackathon prototype.
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
